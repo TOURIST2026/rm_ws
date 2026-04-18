@@ -1,0 +1,36 @@
+armor_detector:
+  ros__parameters:
+    detector:
+      shooter_area_y: 500
+      armor_area_y: 648
+      min_contour_area: 10
+      min_rect_ratio: 0.1
+      max_rect_ratio: 180.0
+
+armor_tracker:
+  ros__parameters:
+    kalman:
+      q_pos: 5.0
+      q_vel: 5.0
+      r: 0.1
+    predict:
+      iterations: 5
+      boost:
+        far: 2.0
+        mid: 1.8
+        near: 1.6
+    bullet:
+      speed: 600.0
+
+aim_controller:
+  ros__parameters:
+    serial:
+      port: "/dev/pts/5"
+      baud_rate: 115200
+    aim:
+      angle_tolerance: 90.0
+      hit_times_to_destroy: 10
+      friendly_danger_angle: 10.0
+      new_target_fire_delay: 0
+    fire:
+      rate: 2
